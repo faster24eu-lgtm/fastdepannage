@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build fr/depannage/mons/index.html: landing page for the Jemappes/Mons partner.
+"""Build fr/appel-depannage/index.html: ad landing page for the partner (45 min around Jemappes).
 
 Only the partner's number appears on the page. No menu links to pages that carry
 the main 0496 number. Layout and CSS come from the existing site.
@@ -8,11 +8,11 @@ import json
 import sys
 
 ROOT = sys.argv[1]
-URL = "https://fastdepannage.com/fr/depannage/mons/"
+URL = "https://fastdepannage.com/fr/appel-depannage/"
 TEL = "+32488061013"
 SHOW = "0488 06 10 13"
-TITLE = "Dépannage Mons et Jemappes | Fast Dépannage"
-DESC = ("Dépanneuse à Mons, Jemappes et dans le Borinage. Dépannage sur place ou "
+TITLE = "Dépannage et remorquage | Fast Dépannage"
+DESC = ("Votre voiture ne roule plus ? Un dépanneur de la région vient sur place. Dépannage ou "
         "remorquage vers votre garage. Appelez le 0488 06 10 13, prix fixé avant le départ.")
 ICON = ('<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" '
         'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
@@ -20,9 +20,8 @@ ICON = ('<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w
         '5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" /></svg>')
 
 FAQ = [
-    ("Vous venez jusqu'où autour de Jemappes ?",
-     "Partout à environ 45 minutes de route : Mons et le Borinage, La Louvière, Binche, Soignies, "
-     "Ath, Tournai et Charleroi. Dites-nous où vous êtes, nous vous disons si c'est faisable."),
+    ("Vous venez jusqu'à moi ?",
+     "Dites-nous où vous êtes. Nous vous disons tout de suite si nous pouvons venir et en combien de temps."),
     ("Combien coûte un remorquage ?",
      "Cela dépend de l'endroit, de la voiture et de la destination. Vous recevez le prix au "
      "téléphone, avant que la dépanneuse parte. Vous décidez ensuite."),
@@ -49,10 +48,9 @@ def tel_btn(label, cls="btn btn-tel btn-lg"):
 ld = [
     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://fastdepannage.com/fr/"},
-        {"@type": "ListItem", "position": 2, "name": "Mons et Jemappes", "item": URL}]},
+        {"@type": "ListItem", "position": 2, "name": "Dépannage", "item": URL}]},
     {"@context": "https://schema.org", "@type": "Service", "serviceType": "Dépannage et remorquage",
-     "name": "Dépannage Mons et Jemappes", "url": URL,
-     "areaServed": [{"@type": "City", "name": a} for a in ["Mons", "Jemappes", "Saint-Ghislain", "La Louvière"]],
+     "name": "Dépannage et remorquage", "url": URL,
      "availableChannel": {"@type": "ServiceChannel",
                           "servicePhone": {"@type": "ContactPoint", "telephone": TEL}}},
     {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -66,7 +64,7 @@ faq_html = "\n".join(f"""      <details class="faq">
       </details>""" for q, a in FAQ)
 
 strip_items = ["Appelez-nous", "Dépanneur de la région", "Prix fixé avant le départ",
-               "Heure d&rsquo;arrivée annoncée", "Mons &middot; Borinage &middot; Centre", "Vous décidez, sans surprise"]
+               "Heure d&rsquo;arrivée annoncée", "Dépannage sur place ou remorquage", "Vous décidez, sans surprise"]
 strip = "".join(f"<span>{s}</span>" for s in strip_items * 2)
 
 html = f"""<!doctype html>
@@ -89,7 +87,7 @@ html = f"""<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{TITLE}</title>
 <meta name="description" content="{DESC}">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="noindex,follow">
 <link rel="canonical" href="{URL}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_BE">
@@ -112,15 +110,15 @@ html = f"""<!doctype html>
 <div class="strip" aria-hidden="true"><div class="strip-in">{strip}</div></div>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="{URL}" aria-label="Fast Dépannage Mons"><span class="brand-mark">F</span><span class="brand-txt">Fast<b>Dépannage</b></span></a>
+    <a class="brand" href="{URL}" aria-label="Fast Dépannage"><span class="brand-mark">F</span><span class="brand-txt">Fast<b>Dépannage</b></span></a>
     <a class="head-call" href="tel:{TEL}">{ICON}<span><small>Appelez-nous</small>{SHOW}</span></a>
   </div>
 </header>
 <main id="contenu">
 <section class="page-hero">
   <div class="wrap">
-    <h1>Dépannage à <em>Mons</em> et Jemappes</h1>
-    <p class="lead">Votre voiture ne roule plus ? Appelez-nous et dites-nous où vous êtes. Nous vous donnons le prix avant que la dépanneuse parte, puis un dépanneur de la région vient vous chercher. Nous partons de Jemappes et couvrons environ 45 minutes de route autour.</p>
+    <h1>Dépannage et <em>remorquage</em> près de vous</h1>
+    <p class="lead">Votre voiture ne roule plus ? Appelez-nous et dites-nous où vous êtes. Nous vous donnons le prix avant que la dépanneuse parte, puis un dépanneur de la région vient vous chercher.</p>
     <div class="btns">{tel_btn("Appeler le " + SHOW)}</div>
   </div>
 </section>
@@ -138,9 +136,9 @@ html = f"""<!doctype html>
 <section class="section">
   <div class="wrap split">
     <div class="prose">
-      <h2>Depuis Jemappes, dans tout le Borinage</h2>
-      <p>Jemappes est à l'ouest de Mons, entre le centre-ville et Quaregnon. De là, nous sommes vite à Cuesmes, Flénu, Ghlin, Frameries ou Saint-Ghislain, et nous rejoignons facilement le ring de Mons et l'autoroute E19-E42.</p>
-      <p>En ville, une voiture qui cale dans une rue étroite ou un parking souterrain se dégage avec un treuil ou un chariot. Dites-nous au téléphone si la voiture peut encore rouler au point mort et s'il y a une hauteur limitée.</p>
+      <h2>En ville ou à la campagne</h2>
+      <p>Rue étroite, parking souterrain, chemin de campagne ou parking de supermarché : nous avons le matériel pour sortir la voiture, avec un treuil ou un chariot si la dépanneuse ne peut pas s'approcher.</p>
+      <p>Dites-nous au téléphone si la voiture peut encore rouler au point mort et s'il y a une hauteur limitée.</p>
     </div>
     <figure class="photo">
       <img src="/assets/img/depanneuse-double-chargement-1200.webp" srcset="/assets/img/depanneuse-double-chargement-800.webp 800w, /assets/img/depanneuse-double-chargement-1200.webp 1200w" sizes="(max-width:760px) 100vw, 50vw" width="1200" height="900" alt="Dépanneuse avec une voiture sur le plateau" loading="lazy">
@@ -151,16 +149,9 @@ html = f"""<!doctype html>
   <div class="wrap">
     <div class="prose">
       <h2>Panne sur l'autoroute</h2>
-      <p>Sur l'E19-E42 autour de Mons, vers Bruxelles, Paris, Tournai ou Charleroi : mettez vos feux de détresse, enfilez le gilet fluo et passez derrière la glissière avec vos passagers. Ensuite, appelez-nous. Le sens de circulation et le dernier numéro de sortie nous aident à vous trouver vite.</p>
+      <p>Mettez vos feux de détresse, enfilez le gilet fluo et passez derrière la glissière avec vos passagers. Ensuite, appelez-nous. Le sens de circulation et le dernier numéro de sortie nous aident à vous trouver vite.</p>
       <p>Sur l'autoroute, la police peut aussi envoyer elle-même un dépanneur agréé. Si c'est le cas, suivez ses instructions.</p>
     </div>
-  </div>
-</section>
-<section class="section">
-  <div class="wrap">
-    <div class="sec-head"><h2>Où nous intervenons</h2></div>
-    <p>Environ 45 minutes de route autour de Jemappes, notamment :</p>
-    <div class="city-links">{"".join(f'<span class="city-link"><strong>{a}</strong></span>' for a in AREAS)}</div>
   </div>
 </section>
 <section class="section white">
@@ -186,7 +177,7 @@ html = f"""<!doctype html>
     <div class="foot">
       <div>
         <a class="brand brand-foot" href="{URL}"><span class="brand-mark">F</span><span class="brand-txt">Fast<b>Dépannage</b></span></a>
-        <p>Dépannage et remorquage à Mons, Jemappes et environs.</p>
+        <p>Dépannage et remorquage de voitures et camionnettes.</p>
         <p class="foot-tel"><a href="tel:{TEL}">{ICON}{SHOW}</a></p>
       </div>
     </div>
@@ -199,7 +190,7 @@ html = f"""<!doctype html>
 """
 
 import os
-out = os.path.join(ROOT, "fr/depannage/mons/index.html")
+out = os.path.join(ROOT, "fr/appel-depannage/index.html")
 os.makedirs(os.path.dirname(out), exist_ok=True)
 open(out, "w", encoding="utf-8").write(html)
 print("wrote", out, len(html))
