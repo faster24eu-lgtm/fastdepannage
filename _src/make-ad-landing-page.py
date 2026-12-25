@@ -11,8 +11,8 @@ ROOT = sys.argv[1]
 URL = "https://fastdepannage.com/fr/appel-depannage/"
 TEL = "+32488061013"
 SHOW = "0488 06 10 13"
-TITLE = "Dépannage et remorquage | Fast Dépannage"
-DESC = ("Votre voiture ne roule plus ? Un dépanneur de la région vient sur place. Dépannage ou "
+TITLE = "Dépannage et remorquage en 30 min | Fast Dépannage"
+DESC = ("Votre voiture ne roule plus ? Un dépanneur de la région est sur place en 30 minutes environ. Dépannage ou "
         "remorquage vers votre garage. Appelez le 0488 06 10 13, prix fixé avant le départ.")
 ICON = ('<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" '
         'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
@@ -64,7 +64,7 @@ faq_html = "\n".join(f"""      <details class="faq">
       </details>""" for q, a in FAQ)
 
 strip_items = ["Appelez-nous", "Dépanneur de la région", "Prix fixé avant le départ",
-               "Heure d&rsquo;arrivée annoncée", "Dépannage sur place ou remorquage", "Vous décidez, sans surprise"]
+               "Sur place en 30 minutes environ", "Dépannage sur place ou remorquage", "Vous décidez, sans surprise"]
 strip = "".join(f"<span>{s}</span>" for s in strip_items * 2)
 
 html = f"""<!doctype html>
@@ -118,7 +118,7 @@ html = f"""<!doctype html>
 <section class="page-hero">
   <div class="wrap">
     <h1>Dépannage et <em>remorquage</em> près de vous</h1>
-    <p class="lead">Votre voiture ne roule plus ? Appelez-nous et dites-nous où vous êtes. Nous vous donnons le prix avant que la dépanneuse parte, puis un dépanneur de la région vient vous chercher.</p>
+    <p class="lead">Votre voiture ne roule plus ? Appelez-nous et dites-nous où vous êtes. Nous vous donnons le prix avant que la dépanneuse parte, puis un dépanneur de la région est chez vous en 30 minutes environ.</p>
     <div class="btns">{tel_btn("Appeler le " + SHOW)}</div>
   </div>
 </section>
@@ -177,7 +177,7 @@ html = f"""<!doctype html>
   <div class="wrap">
     <div>
       <h2>En panne maintenant&nbsp;?</h2>
-      <p>Appelez-nous. Vous recevez un prix et une heure d&rsquo;arrivée avant le départ.</p>
+      <p>Appelez-nous. Vous recevez un prix avant le départ, et nous sommes chez vous en 30 minutes environ.</p>
     </div>
     <div class="btns">{tel_btn("Appeler le " + SHOW)}</div>
   </div>
