@@ -102,7 +102,7 @@ html = f"""<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v=20261113">
-<style>.city-links .city-link{{display:block;margin:0;font-size:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--green);padding:14px 18px}}.site-header .head-call{{margin-left:auto}}@media(max-width:760px){{.city-links{{grid-template-columns:1fr 1fr}}}}</style>
+<style>.city-links .city-link{{display:block;margin:0;font-size:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--green);padding:14px 18px}}.site-header .head-call{{margin-left:auto}}.zone-map{{margin:22px 0 0}}.zone-map img{{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}}@media(max-width:760px){{.city-links{{grid-template-columns:1fr 1fr}}}}</style>
 {ld_html}
 </head>
 <body>
@@ -123,6 +123,16 @@ html = f"""<!doctype html>
   </div>
 </section>
 <section class="section white">
+  <div class="wrap">
+    <div class="sec-head"><h2>Un dépanneur de chez vous</h2></div>
+    <p>Nous travaillons dans toute la zone en vert : jusqu'à environ 45 minutes de route de notre base, de Tournai à Charleroi et d'Enghien à Beaumont. Vous êtes ailleurs ? Appelez quand même, nous vous disons tout de suite si nous pouvons venir.</p>
+    <figure class="zone-map">
+      <picture><source media="(max-width:600px)" srcset="/assets/img/zone-intervention-wallonie-mobile.webp" width="715" height="542">
+      <img src="/assets/img/zone-intervention-wallonie.webp" srcset="/assets/img/zone-intervention-wallonie-800.webp 800w, /assets/img/zone-intervention-wallonie.webp 1132w" sizes="(max-width:1180px) 100vw, 1132px" width="1132" height="836" alt="Carte de notre zone d'intervention en Wallonie : Mons, Tournai, Ath, Soignies, La Louvière, Binche, Charleroi, Nivelles et environs"></picture>
+    </figure>
+  </div>
+</section>
+<section class="section">
   <div class="wrap">
     <div class="sec-head"><h2>Comment ça se passe</h2></div>
     <div class="grid g2">
