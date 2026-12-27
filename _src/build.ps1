@@ -16,9 +16,9 @@ $base = if ($env:FD_BASE) { $env:FD_BASE.TrimEnd('/') } else { '' }
 
 # Placeholder until the site's own number arrives.
 
-# lastmod per page = last git commit that touched its source (today if uncommitted)
+# lastmod per page = last commit that changed the built page (today if it differs from the last commit)
 function Get-LastMod([string]$file) {
-  $d = try { git -C $root log -1 --format=%cs -- $file 2>$null } catch { $null }
+  $d = try { git -C $root diff --quiet HEAD -- $file 2>$null; if ($LASTEXITCODE -eq 0) { git -C $root log -1 --format=%cs -- $file 2>$null } } catch { $null }
   if ($d) { return $d } else { return (Get-Date).ToString('yyyy-MM-dd') }
 }
 
@@ -65,6 +65,7 @@ $L.fr = @{
           <a href="/fr/depannage/louvain/">Louvain</a>
           <a href="/fr/depannage/malines/">Malines</a>
           <a href="/fr/zones-rurales/">Zones rurales</a>
+          <a href="/fr/#wallonie">Wallonie (Liège, Charleroi, Namur&hellip;)</a>
         </div>
       </div>
       <a href="/fr/tarifs/">Tarifs</a>
@@ -94,7 +95,7 @@ $L.fr = @{
     <div class="foot">
       <div>
         <a class="brand brand-foot" href="/fr/"><span class="brand-mark">F</span><span class="brand-txt">Fast<b>Dépannage</b></span></a>
-        <p>Dépannage et remorquage 24h/24 à Bruxelles et en Flandre.</p>
+        <p>Dépannage et remorquage 24h/24 à Bruxelles, en Flandre et en Wallonie.</p>
         <p class="foot-tel"><a href="{{tel}}">{{icon:phone}}0496 93 92 07</a></p>
       </div>
       <div>
@@ -119,6 +120,11 @@ $L.fr = @{
           <li><a href="/fr/depannage/louvain/">Dépannage Louvain</a></li>
           <li><a href="/fr/depannage/malines/">Dépannage Malines</a></li>
           <li><a href="/fr/zones-rurales/">Zones rurales</a></li>
+          <li><a href="/fr/depannage/liege/">Dépannage Liège</a></li>
+          <li><a href="/fr/depannage/charleroi/">Dépannage Charleroi</a></li>
+          <li><a href="/fr/depannage/namur/">Dépannage Namur</a></li>
+          <li><a href="/fr/depannage/mons/">Dépannage Mons</a></li>
+          <li><a href="/fr/depannage/tournai/">Dépannage Tournai</a></li>
         </ul>
       </div>
       <div>
@@ -344,14 +350,14 @@ $L.en = @{
 # Business schema (home and contact pages only): brand, phone, 24/7 and the 8 hub areas.
 # No address, VAT number or email on purpose (the owner does not want company details on the site).
 $bizArea = @{
-  nl = @('Brussel', 'Vlaamse Rand', 'Antwerpen', 'Gent', 'Brugge en de kust', 'Leuven', 'Mechelen', 'Platteland van Vlaanderen')
-  fr = @('Bruxelles', 'Périphérie flamande', 'Anvers', 'Gand', 'Bruges et la côte', 'Louvain', 'Malines', 'Zones rurales de Flandre')
-  en = @('Brussels', 'Flemish periphery', 'Antwerp', 'Ghent', 'Bruges and the coast', 'Leuven', 'Mechelen', 'Rural Flanders')
+  nl = @('Brussel', 'Vlaamse Rand', 'Antwerpen', 'Gent', 'Brugge en de kust', 'Leuven', 'Mechelen', 'Platteland van Vlaanderen', 'Luik', 'Charleroi', 'Namen', 'Bergen', 'Doornik')
+  fr = @('Bruxelles', 'Périphérie flamande', 'Anvers', 'Gand', 'Bruges et la côte', 'Louvain', 'Malines', 'Zones rurales de Flandre', 'Liège', 'Charleroi', 'Namur', 'Mons', 'Tournai')
+  en = @('Brussels', 'Flemish periphery', 'Antwerp', 'Ghent', 'Bruges and the coast', 'Leuven', 'Mechelen', 'Rural Flanders', 'Liège', 'Charleroi', 'Namur', 'Mons', 'Tournai')
 }
 $bizDesc = @{
-  nl = 'Takeldienst en pechverhelping, 24 op 7, in Brussel en Vlaanderen. De prijs krijgt u aan de telefoon voor de takelwagen vertrekt.'
-  fr = 'Dépannage et remorquage 24h/24 à Bruxelles et en Flandre. Le prix est donné au téléphone avant le départ de la dépanneuse.'
-  en = '24/7 towing and roadside assistance in Brussels and Flanders. You get the price on the phone before the tow truck sets off.'
+  nl = 'Takeldienst en pechverhelping, 24 op 7, in Brussel, Vlaanderen en de grote steden van Wallonië. De prijs krijgt u aan de telefoon voor de takelwagen vertrekt.'
+  fr = 'Dépannage et remorquage 24h/24 à Bruxelles, en Flandre et dans les grandes villes de Wallonie. Le prix est donné au téléphone avant le départ de la dépanneuse.'
+  en = '24/7 towing and roadside assistance in Brussels, Flanders and the main cities of Wallonia. You get the price on the phone before the tow truck sets off.'
 }
 $bizLd = {
   param($lang, $pageUrl)
@@ -495,6 +501,22 @@ $CT.fr = @{
   near = 'Aussi dans les environs'; more = 'En savoir plus'
   regionNote = 'Comment le prix est fixé : voir nos <a href="/fr/tarifs/">tarifs</a>. Souvent, la voiture repart grâce au <a href="/fr/depannage-sur-place/">dépannage sur place</a>.'
 }
+# First sentence on every town page: do we come, how fast, how is the price set. Four wordings, so the pages don't share one block of text.
+# {0} = place with preposition ("in Geel", "à Mons")
+$answers = @{
+  nl = @(
+    'Takeldienst nodig {0}? Bel ons, dag en nacht. We zijn er meestal binnen 45 minuten, en u kent de vaste prijs voor we vertrekken.',
+    'Pech {0}? Eén telefoontje volstaat. Gewoonlijk staan we binnen 45 minuten bij u, voor een prijs die we vooraf aan de telefoon afspreken.',
+    'We takelen {0} 24 uur op 24. Reken op zo''n 45 minuten tot we bij u zijn. De prijs ligt vast voor de takelwagen vertrekt.',
+    'Staat uw wagen stil {0}? Wij komen eraan, meestal in 45 minuten, ook ''s nachts en in het weekend. Eerst een vaste prijs, dan pas rijden we.'
+  )
+  fr = @(
+    'Besoin d''un dépannage {0} ? Appelez-nous, jour et nuit. On est en général là en 45 minutes, et vous connaissez le prix ferme avant notre départ.',
+    'En panne {0} ? Un seul appel suffit. D''habitude, on vous rejoint en 45 minutes, pour un prix convenu au téléphone.',
+    'On remorque {0} 24h/24. Comptez environ 45 minutes jusqu''à notre arrivée. Le prix est fixé avant que la dépanneuse parte.',
+    'Voiture immobilisée {0} ? On arrive, le plus souvent en 45 minutes, la nuit et le week-end aussi. D''abord un prix ferme, ensuite on roule.'
+  )
+}
 $byId = @{}; foreach ($c in $cities) { $byId[$c.id] = $c }
 # _src/merges.json: town pages merged into a region/hub page (November 2026 clean-up).
 # { "<id>": { "nl": { "to": "/path/", "text": "1-2 sentences shown on the target page" }, "fr": {...} } }
@@ -528,6 +550,7 @@ foreach ($c in $cities) {
   $img = $cityImgs[$i % $cityImgs.Count]; $i++
   foreach ($lang in 'nl', 'fr') {
     $S = $CT[$lang]; $d = $c.$lang; $hm = $L[$lang].home
+    if (-not $d) { continue }  # town in one language only (Wallonia: French)
     # merged town ("redirect" in the json): only a redirect stub, links point to the target
     if ($d.redirect) { $stubs += @{ path = "$($S.prefix)$($d.slug)/"; to = $d.redirect; lang = $lang }; $redir["city-$($c.id)|$lang"] = $d.redirect; continue }
     $name = & $hx $d.name
@@ -536,12 +559,13 @@ foreach ($c in $cities) {
     $fmt = { param($t) $t -f $name, $loc, $prep }
     $crumbs = "<a href=""$hm"">$($L[$lang].homeName)</a> / "
     if ($hubs[$c.hub]) { $hub = $hubs[$c.hub][$lang]; $crumbs += "<a href=""$($hub[1])"">$(& $hx $hub[0])</a> / " }
-    elseif ($c.hub) { $r = $byId[$c.hub].$lang; $crumbs += "<a href=""$($S.prefix)$($r.slug)/"">$(& $hx $r.name)</a> / " }
+    elseif ($c.hub) { $r = $byId[$c.hub].$lang; if ($r.redirect) { $hub = $hubs['streken'][$lang]; $crumbs += "<a href=""$($hub[1])"">$(& $hx $hub[0])</a> / " } else { $crumbs += "<a href=""$($S.prefix)$($r.slug)/"">$(& $hx $r.name)</a> / " } }
     $path = "$($S.prefix)$($d.slug)/"
     if ($img.webp) { $imgTag = '<img src="' + $img.webp + '-1200.webp" srcset="' + $img.webp + '-800.webp 800w, ' + $img.webp + '-1200.webp 1200w" sizes="(max-width:760px) 100vw, 50vw"' } else { $imgTag = '<img src="' + $img.src + '"' }
     $photo = '<figure class="photo">' + "`n      " + $imgTag + ' width="' + $img.w + '" height="' + $img.h + '" alt="' + $img[$lang] + '" loading="lazy">' + "`n    </figure>"
     $h1 = & $fmt $S.h1
-    $hero = { param($lead) "`n<section class=`"page-hero`">`n  <div class=`"wrap`">`n    <div class=`"crumbs`">$crumbs$name</div>`n    <h1>$h1</h1>`n    <p class=`"lead`">$lead</p>`n    <div class=`"btns`"><a class=`"btn btn-tel btn-lg`" href=`"{{tel}}`">{{icon:phone}}$($S.btn)</a></div>`n  </div>`n</section>`n" }
+    $answer = $answers[$lang][$i % $answers[$lang].Count] -f $loc
+    $hero = { param($lead) "`n<section class=`"page-hero`">`n  <div class=`"wrap`">`n    <div class=`"crumbs`">$crumbs$name</div>`n    <h1>$h1</h1>`n    <p class=`"lead answer`">$answer</p>`n    <p class=`"lead`">$lead</p>`n    <div class=`"btns`"><a class=`"btn btn-tel btn-lg`" href=`"{{tel}}`">{{icon:phone}}$($S.btn)</a></div>`n  </div>`n</section>`n" }
     # hand-written town page: _src/custom/<lang>/<slug>.html = "lead: <text>", a line "---", then the sections.
     # {{photo}} in it becomes the page's photo. No shared template text on these pages.
     $cf = Join-Path $src "custom/$lang/$($d.slug).html"
@@ -731,14 +755,14 @@ $ld
     $out = Join-Path $dir 'index.html'
   }
   [IO.File]::WriteAllText($out, $html, $utf8)
-  if (-not $meta.noindex) { $sitemap += [pscustomobject]@{ url = $url; alt = $smAlt; mod = (Get-LastMod $p.file); prio = if ($path -eq '/' -or $path -eq '/nl/') { '1.0' } else { '0.8' } } }
+  if (-not $meta.noindex) { $sitemap += [pscustomobject]@{ url = $url; alt = $smAlt; mod = (Get-LastMod $out); prio = if ($path -eq '/' -or $path -eq '/nl/') { '1.0' } else { '0.8' } } }
   Write-Host "built $path"
 }
 
 foreach ($st in $stubs) {
   $dir = Join-Path $root ($st.path.Trim('/')); New-Item -ItemType Directory -Force $dir | Out-Null
   $msg = if ($st.lang -eq 'fr') { 'Cette page a été regroupée : <a href="' + $st.to + '">continuer</a>.' } else { 'Deze pagina is samengevoegd: <a href="' + $st.to + '">verder</a>.' }
-  $stub = "<!doctype html>`n<html lang=""$($L[$st.lang].html)"">`n<head>`n<meta charset=""utf-8"">`n<title>Fast Dépannage</title>`n<meta name=""robots"" content=""noindex"">`n<link rel=""canonical"" href=""$site$($st.to)"">`n<meta http-equiv=""refresh"" content=""0; url=$($st.to)"">`n</head>`n<body><p>$msg</p></body>`n</html>`n"
+  $stub = "<!doctype html>`n<html lang=""$($L[$st.lang].html)"">`n<head>`n<meta charset=""utf-8"">`n<title>Fast Dépannage</title>`n<link rel=""canonical"" href=""$site$($st.to)"">`n<meta http-equiv=""refresh"" content=""0; url=$($st.to)"">`n</head>`n<body><p>$msg</p></body>`n</html>`n"
   [IO.File]::WriteAllText((Join-Path $dir 'index.html'), $stub, $utf8)
 }
 $sm = '<?xml version="1.0" encoding="UTF-8"?>' + "`n" + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' + "`n"

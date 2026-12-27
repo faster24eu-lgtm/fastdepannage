@@ -134,10 +134,6 @@
   }
  },
  "halle": {
-  "nl": {
-   "to": "/vlaamse-rand/",
-   "text": "Op de E19 aan Halle en op de Bergensesteenweg naar Lembeek gebeurt veel pech in het pendelverkeer. In Buizingen en Essenbeek zijn de straten rustiger, maar geef ons altijd de deelgemeente erbij."
-  },
   "fr": {
    "to": "/fr/peripherie-flamande/",
    "text": "Sur l'E19 à hauteur de Hal et sur la chaussée de Mons vers Lembeek, les pannes tombent surtout aux heures de navette. À Buizingen et Essenbeek, c'est plus calme, mais précisez toujours la section de commune."
@@ -176,10 +172,6 @@
   }
  },
  "geraardsbergen": {
-  "nl": {
-   "to": "/takeldienst/denderstreek/",
-   "text": "Rond de Muur en in het hellende centrum staan wagens vaak schuin, wat het laden lastiger maakt. In Idegem en de andere deelgemeenten langs de Dender gaat het eerder om landwegen en oude batterijen."
-  },
   "fr": {
    "to": "/fr/depannage/vallee-de-la-dendre/",
    "text": "Autour du Mur et dans le centre en pente de Grammont, les voitures sont souvent garées de travers, ce qui complique le chargement. À Idegem et dans les villages le long de la Dendre, ce sont plutôt des routes de campagne et des vieilles batteries."
@@ -187,7 +179,7 @@
  },
  "oudenaarde": {
   "fr": {
-   "to": "/fr/depannage/ardennes-flamandes/",
+   "to": "/fr/zones-rurales/",
    "text": "Audenarde est au bord de l'Escaut, et les routes pavées des monts flandriens ne pardonnent pas à une voiture basse. La N60 vers Gand et Renaix est l'axe où on intervient le plus."
   }
  },
@@ -199,19 +191,19 @@
  },
  "zottegem": {
   "fr": {
-   "to": "/fr/depannage/ardennes-flamandes/",
+   "to": "/fr/zones-rurales/",
    "text": "Zottegem est un nœud de petites routes entre Alost, Grammont et Audenarde, avec la N42 comme axe principal. Près de la gare, beaucoup de navetteurs retrouvent leur voiture en panne le soir."
   }
  },
  "sint-niklaas": {
   "fr": {
-   "to": "/fr/depannage/pays-de-waes/",
+   "to": "/fr/zones-rurales/",
    "text": "Saint-Nicolas a une sortie sur l'E17 et la N70 qui traverse la ville vers Anvers et Gand. Sur la grande place et dans le centre, le stationnement est réglementé : donnez-nous la rue de chargement."
   }
  },
  "lokeren": {
   "fr": {
-   "to": "/fr/depannage/pays-de-waes/",
+   "to": "/fr/zones-rurales/",
    "text": "Lokeren est sur l'E17 entre Gand et Anvers, et beaucoup de pannes arrivent à la sortie, dans le trafic de navette. À Daknam et Eksaarde, on est vite sur des routes de polder le long de la Durme."
   }
  },
@@ -221,17 +213,13 @@
    "text": "Op de Temsebrug over de Schelde is er geen pechstrook: gevarenlichten aan, fluohesje aan en meteen bellen. In Steendorp en Tielrode gaat het eerder om dijkwegen en smalle straten."
   },
   "fr": {
-   "to": "/fr/depannage/pays-de-waes/",
+   "to": "/fr/zones-rurales/",
    "text": "Sur le pont de Tamise au-dessus de l'Escaut, il n'y a pas de bande d'arrêt : feux de détresse, gilet et appel immédiat. À Steendorp et Tielrode, ce sont plutôt des routes de digue et des rues étroites."
   }
  },
  "beveren": {
-  "nl": {
-   "to": "/takeldienst/waasland/",
-   "text": "In de Waaslandhaven, rond Kallo en Doel, rijden veel vrachtwagens en zijn de afstanden groot: geef de kaai of de bedrijfsnaam door. In Melsele en Haasdonk is de E34 de weg naar de Kennedytunnel en Antwerpen."
-  },
   "fr": {
-   "to": "/fr/depannage/pays-de-waes/",
+   "to": "/fr/zones-rurales/",
    "text": "Dans le port du Waasland, autour de Kallo et de Doel, les distances sont grandes et les camions nombreux : donnez-nous le quai ou le nom de l'entreprise. À Melsele et Haasdonk, l'E34 mène vers le tunnel Kennedy et Anvers."
   }
  },
@@ -254,10 +242,6 @@
   }
  },
  "maasmechelen": {
-  "nl": {
-   "to": "/takeldienst/limburg/",
-   "text": "Rond Maasmechelen Village staat het in het weekend vol, en de grote parking maakt het vinden van de wagen niet makkelijk. Op de E314 naar de Nederlandse grens en in de dorpen langs de Maas zijn de afstanden groot."
-  },
   "fr": {
    "to": "/fr/depannage/limbourg/",
    "text": "Autour de Maasmechelen Village, c'est plein le week-end, et le grand parking complique la recherche de la voiture. Sur l'E314 vers la frontière néerlandaise et dans les villages le long de la Meuse, les distances sont longues."
@@ -276,10 +260,6 @@
   }
  },
  "lanaken": {
-  "nl": {
-   "to": "/takeldienst/limburg/",
-   "text": "Lanaken ligt tegen Maastricht en veel ritten gaan over de grens, wat we vooraf afspreken. Langs het Albertkanaal en de Zuid-Willemsvaart in Kesselt en Smeermaas zijn de wegen smal."
-  },
   "fr": {
    "to": "/fr/depannage/limbourg/",
    "text": "Lanaken touche Maastricht et beaucoup de trajets passent la frontière, ce qu'on convient avant le départ. Le long du canal Albert et du Zuid-Willemsvaart, à Kesselt et Smeermaas, les routes sont étroites."
@@ -337,7 +317,7 @@
    "text": "In de villawijken rond het meer en op de lange dreven naar Haacht is een adres niet altijd genoeg, beschrijf ook de weg. Meestal brengen we de wagen naar een garage in Mechelen of Bonheiden."
   },
   "fr": {
-   "to": "/fr/depannage/hageland/",
+   "to": "/fr/zones-rurales/",
    "text": "Dans les quartiers de villas autour du lac et sur les longues drèves vers Haacht, une adresse ne suffit pas toujours : décrivez aussi la route. On emmène souvent la voiture vers un garage à Malines ou Bonheiden."
   }
  },
@@ -352,10 +332,6 @@
   }
  },
  "dendermonde": {
-  "nl": {
-   "to": "/takeldienst/denderstreek/",
-   "text": "Op de brug over de Schelde en de N41 naar Sint-Niklaas loopt het verkeer snel vast. In deelgemeenten als Appels, Baasrode en Grembergen liggen veel dijkwegen waar een takelwagen moeilijk keert."
-  },
   "fr": {
    "to": "/fr/depannage/vallee-de-la-dendre/",
    "text": "Sur le pont de l'Escaut et la N41 vers Saint-Nicolas, le trafic bloque vite. Dans des sections comme Appels, Baasrode ou Grembergen, il y a beaucoup de routes de digue où une dépanneuse a du mal à faire demi-tour."
@@ -504,10 +480,6 @@
   }
  },
  "blankenberge": {
-  "nl": {
-   "to": "/brugge-kust/",
-   "text": "In de zomer zijn de Zeedijk en het centrum vol en mogen we niet overal binnen, dus spreken we af aan een zijstraat. Op de N371 naar Brugge en rond de jachthaven gaat het meer om gewone pendel- en vakantiepech."
-  },
   "fr": {
    "to": "/fr/bruges-cote/",
    "text": "En été, la digue et le centre de Blankenberge sont pleins et on ne peut pas entrer partout : on se retrouve dans une rue latérale. Sur la N371 vers Bruges et près du port de plaisance, ce sont des pannes de vacances et de navette."
@@ -520,10 +492,6 @@
   }
  },
  "tielt": {
-  "nl": {
-   "to": "/takeldienst/west-vlaanderen/",
-   "text": "Op de N37 naar de E40 aan Aalter en de N382 naar Waregem zijn de afstanden langer dan men denkt. In Aarsele en Kanegem gaat het om landwegen, in de bedrijvenzones om bestelwagens."
-  },
   "fr": {
    "to": "/fr/depannage/flandre-occidentale/",
    "text": "Sur la N37 vers l'E40 à Aalter et la N382 vers Waregem, les distances sont plus longues qu'on ne pense. À Aarsele et Kanegem, ce sont des routes de campagne ; dans les zones d'entreprises, des camionnettes."
@@ -537,6 +505,48 @@
   "fr": {
    "to": "/fr/depannage/limbourg/",
    "text": "Kinrooi est contre la Meuse et la frontière néerlandaise, et beaucoup de gens roulent d'ici vers Weert ou Thorn. Sur les routes de digue autour de Kessenich et des lacs de la Meuse, il y a peu d'endroits sûrs pour s'arrêter."
+  }
+ },
+ "waasland": {
+  "fr": {
+   "to": "/fr/zones-rurales/",
+   "text": "Entre l'Escaut et la frontière néerlandaise, l'E17 et l'E34 portent presque tout le trafic. Dans les villages du polder, cherchez un repère, car les fermes sont loin les unes des autres."
+  }
+ },
+ "meetjesland": {
+  "fr": {
+   "to": "/fr/zones-rurales/",
+   "text": "Autour d'Eeklo, Maldegem et Deinze, on roule entre des canaux et des champs, avec peu d'éclairage. Indiquez le nom du canal ou du pont le plus proche."
+  }
+ },
+ "haspengouw": {
+  "fr": {
+   "to": "/fr/zones-rurales/",
+   "text": "De Saint-Trond à Tongres, les vergers bordent des routes étroites, souvent boueuses à la récolte. Notre page sur le Limbourg détaille les villes de la région."
+  }
+ },
+ "vlaamse-ardennen": {
+  "fr": {
+   "to": "/fr/zones-rurales/",
+   "text": "Les monts pavés autour d'Audenarde et de Renaix sont durs pour les freins et les embrayages. En montée, serrez le frein à main et tournez les roues vers le bord."
+  }
+ },
+ "pajottenland": {
+  "fr": {
+   "to": "/fr/zones-rurales/",
+   "text": "De Lennik à Gooik et Galmaarden, ce sont des routes creuses et des fermes isolées, à quelques kilomètres de Bruxelles. Une chapelle ou un moulin suffit pour vous situer."
+  }
+ },
+ "hageland": {
+  "fr": {
+   "to": "/fr/zones-rurales/",
+   "text": "Entre Louvain, Aarschot, Diest et Tirlemont, les chemins montent et descendent entre les vignes et les bois. L'E314 et l'E40 encadrent la région."
+  }
+ },
+ "klein-brabant": {
+  "fr": {
+   "to": "/fr/zones-rurales/",
+   "text": "Bornem, Puurs et Willebroek se trouvent entre l'A12, l'Escaut et le Rupel. Beaucoup de camionnettes partent tôt des zones d'entreprises le long du canal."
   }
  }
 }

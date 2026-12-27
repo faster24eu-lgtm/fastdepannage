@@ -20,7 +20,7 @@ $base = ''
 $m0 = [regex]::Match($pages['/'], 'href="([^"]*)/assets/style\.css"'); if ($m0.Success) { $base = $m0.Groups[1].Value }
 $canon = @{}; $titles = @{}; $descs = @{}
 
-# merged-town stubs (meta refresh): noindex, canonical = refresh target, target is a real indexable page
+# merged-town stubs (meta refresh): no noindex, canonical = refresh target, target is a real indexable page
 $stubs = @{}
 foreach ($path in $pages.Keys) {
   $r = [regex]::Match($pages[$path], '<meta http-equiv="refresh" content="0; url=([^"]+)"')
@@ -29,7 +29,7 @@ foreach ($path in $pages.Keys) {
 foreach ($path in $stubs.Keys) {
   $h = $pages[$path]; $to = $stubs[$path]
   if ($base -and $to.StartsWith($base + '/')) { $to = $to.Substring($base.Length) }
-  if ($h -notmatch '<meta name="robots" content="noindex') { Flag $path 'redirect stub without noindex' }
+  if ($h -match '<meta name="robots" content="noindex') { Flag $path 'redirect stub with noindex (blocks the redirect signal)' }
   $c = [regex]::Match($h, '<link rel="canonical" href="([^"]+)"').Groups[1].Value
   if (-not $c.EndsWith($to)) { Flag $path "redirect stub canonical $c does not match target $to" }
   if (-not $pages.ContainsKey($to)) { Flag $path "redirects to missing page $to" }

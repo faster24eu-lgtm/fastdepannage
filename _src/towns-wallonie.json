@@ -1,0 +1,77 @@
+[
+ {
+  "id": "liege",
+  "hub": "",
+  "roads": [],
+  "near": [
+   "namur",
+   "charleroi"
+  ],
+  "fr": {
+   "name": "Liège",
+   "slug": "liege",
+   "area": "",
+   "intro": ""
+  }
+ },
+ {
+  "id": "charleroi",
+  "hub": "",
+  "roads": [],
+  "near": [
+   "namur",
+   "mons"
+  ],
+  "fr": {
+   "name": "Charleroi",
+   "slug": "charleroi",
+   "area": "",
+   "intro": ""
+  }
+ },
+ {
+  "id": "namur",
+  "hub": "",
+  "roads": [],
+  "near": [
+   "charleroi",
+   "liege"
+  ],
+  "fr": {
+   "name": "Namur",
+   "slug": "namur",
+   "area": "",
+   "intro": ""
+  }
+ },
+ {
+  "id": "mons",
+  "hub": "",
+  "roads": [],
+  "near": [
+   "tournai",
+   "charleroi"
+  ],
+  "fr": {
+   "name": "Mons",
+   "slug": "mons",
+   "area": "",
+   "intro": ""
+  }
+ },
+ {
+  "id": "tournai",
+  "hub": "",
+  "roads": [],
+  "near": [
+   "mons",
+   "charleroi"
+  ],
+  "fr": {
+   "name": "Tournai",
+   "slug": "tournai",
+   "area": "",
+   "intro": ""
+  }
+ }
+]
