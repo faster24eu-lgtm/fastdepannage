@@ -347,3 +347,8 @@ h3{font-style:normal;font-weight:700;text-transform:none;font-size:26px;letter-s
   .langs{gap:4px}
   .langs .lang{min-width:34px;padding:0 5px;font-size:15px}
 }
+
+/* police numbers in the car-pound guide */
+.zones{margin:22px 0}
+.zones td:first-child{font:600 16px var(--body,inherit);font-style:normal;text-transform:none;white-space:normal}
+.zones td:last-child{white-space:nowrap}

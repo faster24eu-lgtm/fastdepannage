@@ -1,0 +1,17 @@
+[
+ {
+  "id": "brugge",
+  "hub": "kust",
+  "roads": [],
+  "near": [
+   "oostkamp",
+   "oostende"
+  ],
+  "nl": {
+   "name": "Brugge",
+   "slug": "brugge",
+   "area": "Binnenstad, Sint-Andries, Sint-Michiels, Sint-Kruis, Assebroek, Zeebrugge",
+   "intro": ""
+  }
+ }
+]

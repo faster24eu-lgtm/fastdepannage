@@ -223,6 +223,7 @@ $L.nl = @{
           <li><a href="/vlaamse-rand/">Vlaamse Rand</a></li>
           <li><a href="/antwerpen/">Takeldienst Antwerpen</a></li>
           <li><a href="/gent/">Takeldienst Gent</a></li>
+          <li><a href="/takeldienst/brugge/">Takeldienst Brugge</a></li>
           <li><a href="/brugge-kust/">Brugge &amp; de Kust</a></li>
           <li><a href="/takeldienst/leuven/">Takeldienst Leuven</a></li>
           <li><a href="/takeldienst/mechelen/">Takeldienst Mechelen</a></li>
@@ -425,9 +426,9 @@ $hubs = @{
 }
 $cityImgs = @(
   @{ src = '/assets/img/depanneuse-double-chargement.jpg'; webp = '/assets/img/depanneuse-double-chargement'; w = 1200; h = 900; nl = 'Takelwagen met een wagen op het plateau en een bestelwagen erachter'; fr = 'Dépanneuse avec une voiture sur le plateau et une camionnette en remorque' },
-  @{ src = '/assets/img/chargement-camionnette.jpg'; w = 1288; h = 966; nl = 'Bestelwagen die op een schuin plateau geladen wordt'; fr = 'Camionnette hissée sur un plateau incliné' },
-  @{ src = '/assets/img/remorquage-porsche-plateau.jpg'; w = 1600; h = 1200; nl = 'Sportwagen met spanbanden over de wielen op een plateau'; fr = 'Voiture de sport sanglée par les roues sur un plateau' },
-  @{ src = '/assets/img/intervention-atelier.jpg'; w = 1288; h = 966; nl = 'Pechverhelping aan een wagen'; fr = 'Intervention de dépannage sur une voiture' }
+  @{ src = '/assets/img/chargement-camionnette.jpg'; webp = '/assets/img/chargement-camionnette'; w = 1288; h = 966; nl = 'Bestelwagen die op een schuin plateau geladen wordt'; fr = 'Camionnette hissée sur un plateau incliné' },
+  @{ src = '/assets/img/remorquage-porsche-plateau.jpg'; webp = '/assets/img/remorquage-porsche-plateau'; w = 1600; h = 1200; nl = 'Sportwagen met spanbanden over de wielen op een plateau'; fr = 'Voiture de sport sanglée par les roues sur un plateau' },
+  @{ src = '/assets/img/intervention-atelier.jpg'; webp = '/assets/img/intervention-atelier'; w = 1288; h = 966; nl = 'Pechverhelping aan een wagen'; fr = 'Intervention de dépannage sur une voiture' }
 )
 # {0} = name, {1} = name with preposition ("in het Pajottenland", "à Anderlecht"), {2} = preposition
 $CT = @{}
@@ -642,7 +643,7 @@ $(& $mergedHtml $lang $path)
 $cityList = @{}
 foreach ($lang in 'nl', 'fr') {
   foreach ($h in $hubs.Keys) {
-    $cityList["$lang|$h"] = '<div class="city-links">' + (($cities | Where-Object { $_.hub -eq $h -and -not $_.$lang.redirect } | ForEach-Object { $n = $_.$lang; "<a href=""$(& $cityHref $n $lang)""><strong>$(& $hx $n.name)</strong><span>$(& $hx $n.area)</span></a>" }) -join '') + '</div>'
+    $cityList["$lang|$h"] = '<div class="city-links">' + (($cities | Where-Object { $_.hub -eq $h -and $_.$lang -and -not $_.$lang.redirect } | ForEach-Object { $n = $_.$lang; "<a href=""$(& $cityHref $n $lang)""><strong>$(& $hx $n.name)</strong><span>$(& $hx $n.area)</span></a>" }) -join '') + '</div>'
   }
   # {{cities:towns}} -> every town that sits under a region page, alphabetical, as compact links
   $cityList["$lang|towns"] = '<ul class="chips chip-links">' + (($cities | Where-Object { $_.hub -and $byId[$_.hub] -and -not $_.$lang.redirect } | Sort-Object { $_.$lang.name } | ForEach-Object { $n = $_.$lang; "<li><a href=""$(& $cityHref $n $lang)"">$(& $hx $n.name)</a></li>" }) -join '') + '</ul>'
@@ -729,7 +730,7 @@ $ads
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=20261113">
+<link rel="stylesheet" href="/assets/style.css?v=20261227">
 $ld
 </head>
 <body>
