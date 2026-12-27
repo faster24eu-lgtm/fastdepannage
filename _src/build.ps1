@@ -502,22 +502,10 @@ $CT.fr = @{
   near = 'Aussi dans les environs'; more = 'En savoir plus'
   regionNote = 'Comment le prix est fixé : voir nos <a href="/fr/tarifs/">tarifs</a>. Souvent, la voiture repart grâce au <a href="/fr/depannage-sur-place/">dépannage sur place</a>.'
 }
-# First sentence on every town page: do we come, how fast, how is the price set. Four wordings, so the pages don't share one block of text.
-# {0} = place with preposition ("in Geel", "à Mons")
-$answers = @{
-  nl = @(
-    'Takeldienst nodig {0}? Bel ons, dag en nacht. We zijn er meestal binnen 45 minuten, en u kent de vaste prijs voor we vertrekken.',
-    'Pech {0}? Eén telefoontje volstaat. Gewoonlijk staan we binnen 45 minuten bij u, voor een prijs die we vooraf aan de telefoon afspreken.',
-    'We takelen {0} 24 uur op 24. Reken op zo''n 45 minuten tot we bij u zijn. De prijs ligt vast voor de takelwagen vertrekt.',
-    'Staat uw wagen stil {0}? Wij komen eraan, meestal in 45 minuten, ook ''s nachts en in het weekend. Eerst een vaste prijs, dan pas rijden we.'
-  )
-  fr = @(
-    'Besoin d''un dépannage {0} ? Appelez-nous, jour et nuit. On est en général là en 45 minutes, et vous connaissez le prix ferme avant notre départ.',
-    'En panne {0} ? Un seul appel suffit. D''habitude, on vous rejoint en 45 minutes, pour un prix convenu au téléphone.',
-    'On remorque {0} 24h/24. Comptez environ 45 minutes jusqu''à notre arrivée. Le prix est fixé avant que la dépanneuse parte.',
-    'Voiture immobilisée {0} ? On arrive, le plus souvent en 45 minutes, la nuit et le week-end aussi. D''abord un prix ferme, ensuite on roule.'
-  )
-}
+# Opening line of every town page (do we come, how fast): _src/answers.json, one hand-written text per page.
+# Never reuse a line on two pages: the build stops on a missing or repeated one.
+$answers = [IO.File]::ReadAllText("$src/answers.json", $utf8) | ConvertFrom-Json
+foreach ($lang in 'nl', 'fr') { $seen = @{}; foreach ($pr in $answers.$lang.PSObject.Properties) { if ($seen[$pr.Value]) { throw "answers.json: $lang/$($pr.Name) repeats $($seen[$pr.Value])" }; $seen[$pr.Value] = $pr.Name } }
 $byId = @{}; foreach ($c in $cities) { $byId[$c.id] = $c }
 # _src/merges.json: town pages merged into a region/hub page (November 2026 clean-up).
 # { "<id>": { "nl": { "to": "/path/", "text": "1-2 sentences shown on the target page" }, "fr": {...} } }
@@ -565,7 +553,7 @@ foreach ($c in $cities) {
     if ($img.webp) { $imgTag = '<img src="' + $img.webp + '-1200.webp" srcset="' + $img.webp + '-800.webp 800w, ' + $img.webp + '-1200.webp 1200w" sizes="(max-width:760px) 100vw, 50vw"' } else { $imgTag = '<img src="' + $img.src + '"' }
     $photo = '<figure class="photo">' + "`n      " + $imgTag + ' width="' + $img.w + '" height="' + $img.h + '" alt="' + $img[$lang] + '" loading="lazy">' + "`n    </figure>"
     $h1 = & $fmt $S.h1
-    $answer = $answers[$lang][$i % $answers[$lang].Count] -f $loc
+    $answer = $answers.$lang.($d.slug); if (-not $answer) { throw "answers.json: no text for $lang/$($d.slug)" }
     $hero = { param($lead) "`n<section class=`"page-hero`">`n  <div class=`"wrap`">`n    <div class=`"crumbs`">$crumbs$name</div>`n    <h1>$h1</h1>`n    <p class=`"lead answer`">$answer</p>`n    <p class=`"lead`">$lead</p>`n    <div class=`"btns`"><a class=`"btn btn-tel btn-lg`" href=`"{{tel}}`">{{icon:phone}}$($S.btn)</a></div>`n  </div>`n</section>`n" }
     # hand-written town page: _src/custom/<lang>/<slug>.html = "lead: <text>", a line "---", then the sections.
     # {{photo}} in it becomes the page's photo. No shared template text on these pages.
