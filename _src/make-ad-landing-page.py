@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""Build fr/appel-depannage/index.html: ad landing page for the partner (45 min around Jemappes).
+"""Build fr/appel-depannage/index.html: ad landing page for the Mons area (45 min around Jemappes).
 
-Only the partner's number appears on the page. No menu links to pages that carry
-the main 0496 number. Layout and CSS come from the existing site.
+Uses the main number (0496 93 92 07) since 2026-12-27. No menu, so the visitor calls. Layout and CSS come from the existing site.
 """
 import json
 import sys
 
 ROOT = sys.argv[1]
 URL = "https://fastdepannage.com/fr/appel-depannage/"
-TEL = "+32488061013"
-SHOW = "0488 06 10 13"
-TITLE = "Dépannage et remorquage en 30 min | Fast Dépannage"
-DESC = ("Votre voiture ne roule plus ? Un dépanneur de la région est sur place en 30 minutes environ. Dépannage ou "
-        "remorquage vers votre garage. Appelez le 0488 06 10 13, prix fixé avant le départ.")
+TEL = "+32496939207"
+SHOW = "0496 93 92 07"
+TITLE = "Dépannage et remorquage en 45 min | Fast Dépannage"
+DESC = ("Votre voiture ne roule plus ? Un dépanneur de la région est sur place en 45 minutes environ. Dépannage ou "
+        "remorquage vers votre garage. Appelez le 0496 93 92 07, prix fixé avant le départ.")
 ICON = ('<svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" '
         'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
         'stroke-linecap="round" stroke-linejoin="round" ><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 '
@@ -64,7 +63,7 @@ faq_html = "\n".join(f"""      <details class="faq">
       </details>""" for q, a in FAQ)
 
 strip_items = ["Appelez-nous", "Dépanneur de la région", "Prix fixé avant le départ",
-               "Sur place en 30 minutes environ", "Dépannage sur place ou remorquage", "Vous décidez, sans surprise"]
+               "Sur place en 45 minutes environ", "Dépannage sur place ou remorquage", "Vous décidez, sans surprise"]
 strip = "".join(f"<span>{s}</span>" for s in strip_items * 2)
 
 html = f"""<!doctype html>
@@ -118,7 +117,7 @@ html = f"""<!doctype html>
 <section class="page-hero">
   <div class="wrap">
     <h1>Dépannage et <em>remorquage</em> près de vous</h1>
-    <p class="lead">Votre voiture ne roule plus ? Appelez-nous et dites-nous où vous êtes. Nous vous donnons le prix avant que la dépanneuse parte, puis un dépanneur de la région est chez vous en 30 minutes environ.</p>
+    <p class="lead">Votre voiture ne roule plus ? Appelez-nous et dites-nous où vous êtes. Nous vous donnons le prix avant que la dépanneuse parte, puis un dépanneur de la région est chez vous en 45 minutes environ.</p>
     <div class="btns">{tel_btn("Appeler le " + SHOW)}</div>
   </div>
 </section>
@@ -177,7 +176,7 @@ html = f"""<!doctype html>
   <div class="wrap">
     <div>
       <h2>En panne maintenant&nbsp;?</h2>
-      <p>Appelez-nous. Vous recevez un prix avant le départ, et nous sommes chez vous en 30 minutes environ.</p>
+      <p>Appelez-nous. Vous recevez un prix avant le départ, et nous sommes chez vous en 45 minutes environ.</p>
     </div>
     <div class="btns">{tel_btn("Appeler le " + SHOW)}</div>
   </div>
