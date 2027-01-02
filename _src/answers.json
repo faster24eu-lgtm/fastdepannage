@@ -67,7 +67,7 @@
   "campine": "Bois, canaux, longues routes droites : en Campine, un bon repère vaut mieux qu'une adresse. Avec lui, la dépanneuse vous trouve en trois quarts d'heure environ.",
   "vallee-de-la-dendre": "De Grammont à Termonde, un seul numéro suffit pour toute la vallée. La plupart du temps, vous attendez 45 minutes.",
   "vallee-de-la-dyle": "Entre la forêt et l'E411, on vient chercher votre voiture à toute heure. Prévoyez trois quarts d'heure, un peu plus le matin vers Bruxelles.",
-  "mons": "Dépannage ou remorquage à Mons et dans le Borinage : dites où, on vous dit combien. L'attente tourne autour de 45 minutes.",
+  "mons": "Remorquage à Mons, dans le Borinage ou sur l'E19 : dites où, on vous dit combien. L'attente tourne autour de 45 minutes.",
   "namur": "Votre voiture est immobilisée à Namur ? On la charge ou on la redémarre, normalement trois quarts d'heure après votre coup de fil.",
   "charleroi": "Un dépanneur pour Charleroi et ses communes, à toute heure. Entre l'appel et l'arrivée, prévoyez 45 minutes.",
   "liege": "Côte, quai ou parking couvert, on dépanne partout à Liège. Dans la plupart des cas, il faut trois quarts d'heure pour être à côté de vous.",
@@ -84,6 +84,9 @@
   "binche": "Votre voiture vous a lâché à Binche ? On s'accorde sur un prix, puis le dépanneur prend la route. Il lui faut plus ou moins trois quarts d'heure.",
   "soignies": "À la gare, près d'une carrière ou devant chez vous, on dépanne à Soignies à toute heure. Patientez environ 45 minutes, moins si la route est libre.",
   "ath": "Retour de Pairi Daiza ou départ au travail gâché par une panne ? À Ath, le dépanneur arrive le plus souvent au bout de trois quarts d'heure.",
-  "nivelles": "Une voiture en panne dans Nivelles n'attend pas la fin des bouchons de Bruxelles. Prévoyez 45 minutes à peu près, et un prix connu d'avance."
+  "nivelles": "Une voiture en panne dans Nivelles n'attend pas la fin des bouchons de Bruxelles. Prévoyez 45 minutes à peu près, et un prix connu d'avance.",
+  "waterloo": "De la chaussée aux petits clos, on remorque dans tout Waterloo et à Braine-l'Alleud. Le camion met autour de 45 minutes, davantage quand le Ring est à l'arrêt.",
+  "wavre": "Voiture coincée sous la dalle ou à la sortie de Walibi ? On s'en charge à Wavre, avec une arrivée visée trois quarts d'heure après l'appel.",
+  "mouscron": "Une panne à Mouscron se raconte en français, même si le garage est flamand. Nous sommes là en 45 minutes dans la plupart des cas."
  }
 }

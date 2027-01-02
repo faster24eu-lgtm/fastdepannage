@@ -73,5 +73,47 @@
    "area": "",
    "intro": ""
   }
+ },
+ {
+  "id": "waterloo",
+  "hub": "",
+  "roads": [],
+  "near": [
+   "nivelles"
+  ],
+  "fr": {
+   "name": "Waterloo",
+   "slug": "waterloo",
+   "area": "",
+   "intro": ""
+  }
+ },
+ {
+  "id": "wavre",
+  "hub": "",
+  "roads": [],
+  "near": [
+   "namur"
+  ],
+  "fr": {
+   "name": "Wavre",
+   "slug": "wavre",
+   "area": "",
+   "intro": ""
+  }
+ },
+ {
+  "id": "mouscron",
+  "hub": "",
+  "roads": [],
+  "near": [
+   "tournai"
+  ],
+  "fr": {
+   "name": "Mouscron",
+   "slug": "mouscron",
+   "area": "",
+   "intro": ""
+  }
  }
 ]
