@@ -1,0 +1,77 @@
+[
+ {
+  "id": "la-louviere",
+  "hub": "",
+  "roads": [],
+  "near": [
+   "binche",
+   "mons"
+  ],
+  "fr": {
+   "name": "La Louvière",
+   "slug": "la-louviere",
+   "area": "",
+   "intro": ""
+  }
+ },
+ {
+  "id": "binche",
+  "hub": "",
+  "roads": [],
+  "near": [
+   "la-louviere",
+   "charleroi"
+  ],
+  "fr": {
+   "name": "Binche",
+   "slug": "binche",
+   "area": "",
+   "intro": ""
+  }
+ },
+ {
+  "id": "soignies",
+  "hub": "",
+  "roads": [],
+  "near": [
+   "mons",
+   "ath"
+  ],
+  "fr": {
+   "name": "Soignies",
+   "slug": "soignies",
+   "area": "",
+   "intro": ""
+  }
+ },
+ {
+  "id": "ath",
+  "hub": "",
+  "roads": [],
+  "near": [
+   "tournai",
+   "soignies"
+  ],
+  "fr": {
+   "name": "Ath",
+   "slug": "ath",
+   "area": "",
+   "intro": ""
+  }
+ },
+ {
+  "id": "nivelles",
+  "hub": "",
+  "roads": [],
+  "near": [
+   "soignies",
+   "charleroi"
+  ],
+  "fr": {
+   "name": "Nivelles",
+   "slug": "nivelles",
+   "area": "",
+   "intro": ""
+  }
+ }
+]
